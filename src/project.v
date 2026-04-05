@@ -38,8 +38,8 @@ module tt_um_vighnesh_sawant_plane (
        .audio_out(audio_sig)
     );
 
-    assign uio_out = {7'b0000000, audio_sig};
-    assign uio_oe  = 8'b00000001;
+    assign uio_out = {audio_sig,7'b0000000};
+    assign uio_oe  = 8'b10000000;
     reg [12:0] frame_count;
     reg [15:0] frame_lfsr;
     reg [18:0] pixel_lfsr;
