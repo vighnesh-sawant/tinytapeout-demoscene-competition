@@ -26,6 +26,13 @@ module audio(
             end else begin
                 tone_counter <= tone_counter - 1;
             end
+            if (beat_counter[22:20] == 3'b111) begin
+                audio_out <= 0;
+            end else if (tone_counter < (tone_limit >> 4)) begin
+                audio_out <= 1;
+            end else begin
+                audio_out <= 0;
+            end
         end
     end
 
