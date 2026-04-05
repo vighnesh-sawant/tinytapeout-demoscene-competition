@@ -32,7 +32,7 @@ module tt_um_vighnesh_sawant_plane (
     assign uo_out = {hsync, b[0], g[0], r[0], vsync, b[1], g[1], r[1]};
 
     wire audio_sig;
-    ambient_music_gen music_inst (
+    audio music_inst (
         .clk(clk),
         .rst_n(rst_n),
        .audio_out(audio_sig)
@@ -101,10 +101,13 @@ module tt_um_vighnesh_sawant_plane (
     wire [2:0] hover_offset = frame_count[7] ? frame_count[6:4] : ~frame_count[6:4];
     wire [9:0] plane_y = 10'd80 + hover_offset;
 
-    wire plane_fuselage = (x > plane_x) && (x < plane_x + 35) && (y > plane_y + 10) && (y < plane_y + 18);
-    wire plane_cockpit  = (x > plane_x + 4) && (x < plane_x + 12) && (y > plane_y + 6) && (y < plane_y + 10);
-    wire plane_tail     = (x > plane_x + 28) && (x < plane_x + 35) && (y > plane_y + 2) && (y < plane_y + 10);
-    wire plane_wing     = (x > plane_x + 12) && (x < plane_x + 24) && (y > plane_y + 14) && (y < plane_y + 22);
+    wire [9:0] px = x - plane_x;
+    wire [9:0] py = y - plane_y;
+
+    wire plane_fuselage = (px < 35) && (py > 10) && (py < 18);
+    wire plane_cockpit  = (px > 4)  && (px < 12) && (py > 6)  && (py < 10);
+    wire plane_tail     = (px > 28) && (px < 35) && (py > 2)  && (py < 10);
+    wire plane_wing     = (px > 12) && (px < 24) && (py > 14) && (py < 22);
 
     wire is_plane = plane_fuselage | plane_cockpit | plane_tail | plane_wing;
     wire is_banner_string = (x > plane_x + 35) && (x < plane_x + 50) && (y == plane_y + 14);
